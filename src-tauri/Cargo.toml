@@ -1,6 +1,6 @@
 [package]
 name = "iml-editor"
-version = "26.4.6"
+version = "26.4.6-M.1.1"
 description = "iML 编辑器：纯粹的 Markdown 编辑器"
 authors = ["imoling"]
 edition = "2021"

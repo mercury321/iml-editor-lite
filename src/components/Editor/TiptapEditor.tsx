@@ -54,9 +54,9 @@ const scrollTops = new Map<string, number>();
 
 export const TiptapEditor: React.FC = () => {
   const {
-    activeTabId, tabs, updateTabContent, navigationRequest, zoom, toolbarVisible,
+    activeTabId, tabs, updateTabContent, navigationRequest, toolbarVisible,
   } = useAppStore(useShallow((s) => ({
-    activeTabId: s.activeTabId, tabs: s.tabs, updateTabContent: s.updateTabContent, navigationRequest: s.navigationRequest, zoom: s.zoom, toolbarVisible: s.toolbarVisible,
+    activeTabId: s.activeTabId, tabs: s.tabs, updateTabContent: s.updateTabContent, navigationRequest: s.navigationRequest, toolbarVisible: s.toolbarVisible,
   })));
   const search = useAppStore((s) => s.search);
   const searchCommand = useAppStore((s) => s.searchCommand);
@@ -716,9 +716,7 @@ export const TiptapEditor: React.FC = () => {
         )}
         {/* 点页面空白处也能开始写。但来自输入框 / 按钮 / 节点视图里可交互区域的点击不算：
             不然属性卡片里的输入框刚拿到焦点就被抢回编辑器，打的字全进了正文 */}
-        <div className="tiptap-page" onClick={(e) => { if (!(e.target as HTMLElement).closest('input, textarea, select, button, [data-interactive]')) editor.chain().focus().run(); }} style={{
-          transform: `scale(${zoom / 100})`
-        }}>
+        <div className="tiptap-page" onClick={(e) => { if (!(e.target as HTMLElement).closest('input, textarea, select, button, [data-interactive]')) editor.chain().focus().run(); }}>
           <EditorBubbleMenu
             editor={editor}
             onToggleCodeBlock={toggleSmartCodeBlock}

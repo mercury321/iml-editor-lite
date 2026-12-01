@@ -26,14 +26,14 @@
   flex-direction: column !important;
   flex: 0 0 auto !important; /* Prevent shrinking in flex parent */
   position: relative;
-  transform-origin: top center;
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
 }
 
 .tiptap-prosemirror {
+  overflow-wrap: anywhere;
   outline: none;
   font-family: var(--editor-font, var(--font-body));
-  font-size: var(--editor-font-size, 16px);
+  font-size: calc(var(--editor-font-size, 16px) * var(--text-zoom, 1));
   color: var(--text-primary);
   line-height: var(--editor-line-height, 1.75);
   width: 100%;
@@ -51,7 +51,7 @@
 
 .tiptap-prosemirror p {
   margin-bottom: 0.5em;
-  font-size: var(--editor-font-size, 16px);
+  font-size: calc(var(--editor-font-size, 16px) * var(--text-zoom, 1));
   color: var(--text-primary);
 }
 
@@ -77,7 +77,7 @@
 }
 
 .tiptap-prosemirror h1 {
-  font-size: 32px;
+  font-size: calc(32px * var(--text-zoom, 1));
   letter-spacing: -0.8px;
   margin-top: 0;
   margin-bottom: 24px;
@@ -147,37 +147,37 @@
 /* Apply the generated hierarchical string and size to the markers */
 .tiptap-prosemirror ol > li:has(> h1:first-child)::marker {
   content: counter(h1-cnt) ". ";
-  font-size: 32px;
+  font-size: calc(32px * var(--text-zoom, 1));
   font-weight: 600;
   font-family: var(--font-heading);
 }
 .tiptap-prosemirror ol > li:has(> h2:first-child)::marker {
   content: counter(h1-cnt) "." counter(h2-cnt) " ";
-  font-size: 24px;
+  font-size: calc(24px * var(--text-zoom, 1));
   font-weight: 600;
   font-family: var(--font-heading);
 }
 .tiptap-prosemirror ol > li:has(> h3:first-child)::marker {
   content: counter(h1-cnt) "." counter(h2-cnt) "." counter(h3-cnt) " ";
-  font-size: 20px;
+  font-size: calc(20px * var(--text-zoom, 1));
   font-weight: 600;
   font-family: var(--font-heading);
 }
 .tiptap-prosemirror ol > li:has(> h4:first-child)::marker {
   content: counter(h1-cnt) "." counter(h2-cnt) "." counter(h3-cnt) "." counter(h4-cnt) " ";
-  font-size: 16px;
+  font-size: calc(16px * var(--text-zoom, 1));
   font-weight: 600;
   font-family: var(--font-heading);
 }
 .tiptap-prosemirror ol > li:has(> h5:first-child)::marker {
   content: counter(h1-cnt) "." counter(h2-cnt) "." counter(h3-cnt) "." counter(h4-cnt) "." counter(h5-cnt) " ";
-  font-size: 14px;
+  font-size: calc(14px * var(--text-zoom, 1));
   font-weight: 600;
   font-family: var(--font-heading);
 }
 .tiptap-prosemirror ol > li:has(> h6:first-child)::marker {
   content: counter(h1-cnt) "." counter(h2-cnt) "." counter(h3-cnt) "." counter(h4-cnt) "." counter(h5-cnt) "." counter(h6-cnt) " ";
-  font-size: 13px;
+  font-size: calc(13px * var(--text-zoom, 1));
   font-weight: 600;
   font-family: var(--font-heading);
 }
@@ -328,7 +328,7 @@
 
 .tiptap-prosemirror pre code {
   font-family: var(--font-code);
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--text-zoom, 1));
   background: none;
   padding: 0;
   color: var(--text-primary);
@@ -566,17 +566,17 @@ ul[data-type="taskList"] li[data-checked="true"] > div {
   padding: 40px !important; /* Give some breathing room to Markdown source */
 }
 
-/* Fixed font size for MD Source Mode */
+/* Source and preview follow the same document zoom. */
 .md-editor-source .cm-editor,
 .md-editor-source .cm-scroller,
 .md-editor-source .cm-content,
 .md-editor-source .cm-tooltip {
-  font-size: 13px !important;
+  font-size: calc(13px * var(--text-zoom, 1)) !important;
   line-height: 1.6 !important;
 }
 
 .md-editor-source .cm-gutters {
-  font-size: 11px !important;
+  font-size: calc(11px * var(--text-zoom, 1)) !important;
 }
 
 .cm-cursor {
@@ -755,6 +755,12 @@ ul[data-type="taskList"] li[data-checked="true"] > div {
   width: 100%;
   position: relative;
 }
+.tiptap-toolbar .toolbar-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: transparent;
+}
+
 .tiptap-toolbar {
   display: flex;
   height: 48px;
@@ -802,6 +808,7 @@ ul[data-type="taskList"] li[data-checked="true"] > div {
 .md-pane__preview { flex: 1; overflow: auto; padding: 24px clamp(16px, 5%, 40px); }
 .md-preview-body { max-width: var(--editor-column-width, 780px); margin-inline: auto; }
 .bubble-menu__row { display: flex; gap: 4px; align-items: center; white-space: nowrap; }
+.bubble-menu__copy-feedback { font-size: 12px; color: var(--text-primary); }
 .bubble-menu__divider { height: 1px; background-color: var(--border-subtle); margin: 4px 0; }
 .bubble-menu__lang { gap: 8px; padding: 0 4px; }
 .bubble-menu__lang-label { font-size: 11px; color: var(--text-muted); font-weight: 600; }

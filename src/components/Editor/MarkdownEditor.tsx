@@ -181,6 +181,7 @@ export const MarkdownEditor: React.FC = () => {
 
   const extensions = useMemo(
     () => [
+      EditorView.lineWrapping,
       markdown({ base: markdownLanguage, codeLanguages: languages }),
       search(),
       // 写进文档里的图片（一长串 base64）折成一个小标签

@@ -86,6 +86,18 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const isMac = window.api.app.platform === 'darwin';
+    const handleZoomKey = (e: KeyboardEvent) => {
+      if (!(isMac ? e.metaKey : e.ctrlKey) || e.altKey || e.isComposing) return;
+      const { zoom, setZoom } = useAppStore.getState();
+      let next: number;
+      if (e.key === '+' || e.key === '=') next = zoom + 10;
+      else if (e.key === '-') next = zoom - 10;
+      else if (e.key === '0') next = 100;
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+      setZoom(next);
+    };
     const handleKeyDown = async (e: KeyboardEvent) => {
       const modKey = isMac ? e.metaKey : e.ctrlKey;
       
@@ -222,7 +234,11 @@ const App: React.FC = () => {
     };
     
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleZoomKey, true);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keydown', handleZoomKey, true);
+    };
   }, [toggleMode, openFile, openDirectory, saveActiveFile, toggleSidebar, toggleToolbar, toggleStatusBar, createNewFile, toggleFind, toggleReplace, openDialog]);
 
   // 专注模式下按 Esc 退出（弹窗、查找面板开着时 Esc 归它们）

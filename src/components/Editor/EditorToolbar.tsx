@@ -1,8 +1,10 @@
 import React from 'react';
 import type { Editor } from '@tiptap/core';
+import { useEditorState } from '@tiptap/react';
 import {
   Bold, Italic, Underline as UnderlineIcon, Code, Sigma, Table as TableIcon, Image as ImageIcon,
-  Type, ListOrdered, List, SquareCheck, Quote, Link as LinkIcon, Activity, FileCode, Strikethrough,
+  Type, ListOrdered, List, SquareCheck, Quote, Minus, Link as LinkIcon, Activity, FileCode, Strikethrough,
+  Undo2, Redo2,
 } from 'lucide-react';
 
 interface Props {
@@ -28,8 +30,17 @@ export const EditorToolbar: React.FC<Props> = ({
   const isMac = window.api.app.platform === 'darwin';
   const modHint = isMac ? '⌘' : 'Ctrl+';
   const shiftModHint = isMac ? '⌘⇧' : 'Ctrl+Shift+';
+  const history = useEditorState({
+    editor,
+    selector: ({ editor }) => ({ canUndo: editor.can().undo(), canRedo: editor.can().redo() }),
+  });
   return (
     <div className="tiptap-toolbar">
+      <div className="toolbar-group">
+        <button type="button" className="toolbar-icon-btn" disabled={!history.canUndo} onClick={() => editor.chain().focus().undo().run()} title={`撤销 (${modHint}Z)`} aria-label="撤销"><Undo2 size={16} /></button>
+        <button type="button" className="toolbar-icon-btn" disabled={!history.canRedo} onClick={() => editor.chain().focus().redo().run()} title={`重做 (${isMac ? '⌘⇧Z' : 'Ctrl+Y'})`} aria-label="重做"><Redo2 size={16} /></button>
+      </div>
+      <Divider />
       <div className="toolbar-group">
         <button type="button" className={`toolbar-icon-btn ${active('paragraph')}`} onClick={() => editor.chain().focus().setParagraph().run()} title="正文"><Type size={16} /></button>
         <button type="button" className={`toolbar-btn ${active('heading', { level: 1 })}`} onClick={() => onToggleHeading(1)} title="标题 1">H1</button>
@@ -54,6 +65,7 @@ export const EditorToolbar: React.FC<Props> = ({
         <button type="button" className={`toolbar-icon-btn ${active('code')}`} onClick={() => editor.chain().focus().toggleCode().run()} title={`行内代码 (${modHint}反引号)`}><Code size={16} /></button>
         <button type="button" className={`toolbar-icon-btn ${active('codeBlock')}`} onClick={onToggleCodeBlock} title="代码块"><FileCode size={16} /></button>
         <button type="button" className={`toolbar-icon-btn ${active('blockquote')}`} onClick={() => editor.chain().focus().toggleBlockquote().run()} title="引用"><Quote size={16} /></button>
+        <button type="button" className="toolbar-icon-btn" onClick={() => editor.chain().focus().setHorizontalRule().run()} title="插入分割线" aria-label="插入分割线"><Minus size={16} /></button>
         <button type="button" className="toolbar-icon-btn" onClick={() => editor.chain().focus().insertContent('$x = y^2$').run()} title="数学公式"><Sigma size={16} /></button>
         <button type="button" className={`toolbar-icon-btn ${active('table')}`} onClick={onInsertTable} title="插入表格"><TableIcon size={16} /></button>
         <button type="button" className="toolbar-icon-btn" onClick={onInsertImage} title="插入图片"><ImageIcon size={16} /></button>

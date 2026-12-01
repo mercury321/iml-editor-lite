@@ -4,7 +4,7 @@ import type { Editor } from '@tiptap/core';
 import { BubbleMenu } from '@tiptap/react';
 import {
   Bold, Italic, Underline as UnderlineIcon, Code, Plus, Trash2, Columns, Rows, LayoutGrid,
-  Type, ListOrdered, List, SquareCheck, Quote, FileCode,
+  Type, ListOrdered, List, SquareCheck, Quote, FileCode, Copy, Check,
   AlignLeft, AlignCenter, AlignRight,
 } from 'lucide-react';
 
@@ -14,7 +14,35 @@ interface Props {
 }
 
 /** 选中文本后的浮动菜单：格式，以及代码块语言与表格操作 */
-export const EditorBubbleMenu: React.FC<Props> = ({ editor, onToggleCodeBlock }) => (
+export const EditorBubbleMenu: React.FC<Props> = ({ editor, onToggleCodeBlock }) => {
+  const [copyFeedback, setCopyFeedback] = React.useState('');
+  const resetTimer = React.useRef<number | undefined>(undefined);
+  React.useEffect(() => {
+    const reset = () => {
+      window.clearTimeout(resetTimer.current);
+      setCopyFeedback('');
+    };
+    editor.on('selectionUpdate', reset);
+    return () => {
+      editor.off('selectionUpdate', reset);
+      window.clearTimeout(resetTimer.current);
+    };
+  }, [editor]);
+
+  const copySelection = () => {
+    editor.view.focus();
+    let copied = false;
+    try {
+      copied = !editor.state.selection.empty && document.execCommand('copy');
+    } catch {
+      // Some clipboard policies reject the native copy command.
+    }
+    setCopyFeedback(copied ? '已复制' : '复制失败');
+    window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setCopyFeedback(''), 1500);
+  };
+
+  return (
     <BubbleMenu 
       editor={editor} 
       tippyOptions={{ 
@@ -50,6 +78,15 @@ export const EditorBubbleMenu: React.FC<Props> = ({ editor, onToggleCodeBlock })
           <button onClick={() => editor.chain().focus().toggleCode().run()} className={`toolbar-icon-btn ${editor.isActive('code') ? 'active' : ''}`} title="行内代码"><Code size={16} /></button>
           <button onClick={() => onToggleCodeBlock()} className={`toolbar-icon-btn ${editor.isActive('codeBlock') ? 'active' : ''}`} title="代码块"><FileCode size={16} /></button>
           <button onClick={() => editor.chain().focus().toggleBlockquote().run()} className={`toolbar-icon-btn ${editor.isActive('blockquote') ? 'active' : ''}`} title="引用"><Quote size={16} /></button>
+          <button
+            type="button"
+            className="toolbar-icon-btn"
+            title="复制"
+            aria-label="复制选中内容"
+            onMouseDown={event => event.preventDefault()}
+            onClick={copySelection}
+          >{copyFeedback === '已复制' ? <Check size={16} /> : <Copy size={16} />}</button>
+          <span role="status" className="bubble-menu__copy-feedback">{copyFeedback}</span>
         </div>
         {editor.isActive('codeBlock') && (
           <>
@@ -102,4 +139,5 @@ export const EditorBubbleMenu: React.FC<Props> = ({ editor, onToggleCodeBlock })
         )}
       </div>
     </BubbleMenu>
-);
+  );
+};

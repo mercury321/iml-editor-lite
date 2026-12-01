@@ -94,13 +94,13 @@ const StatusBarImpl: React.FC = () => {
           </div>
 
           <div className="row gap-2">
-            <button onClick={() => setZoom(Math.max(10, zoom - 10))} title="缩小" className="icon-btn zoom-step"><Minus size={13} /></button>
+            <button onClick={() => setZoom(zoom - 10)} title="缩小" className="icon-btn zoom-step"><Minus size={13} /></button>
             <input
-              type="range" min="10" max="200" value={zoom}
+              type="range" min="10" max="400" value={zoom}
               onChange={(e) => setZoom(parseInt(e.target.value))}
               className="zoom-slider"
             />
-            <button onClick={() => setZoom(Math.min(400, zoom + 10))} title="放大" className="icon-btn zoom-step"><Plus size={13} /></button>
+            <button onClick={() => setZoom(zoom + 10)} title="放大" className="icon-btn zoom-step"><Plus size={13} /></button>
           </div>
         </div>
 

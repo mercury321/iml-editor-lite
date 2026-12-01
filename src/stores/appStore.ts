@@ -971,7 +971,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   openDialog: (id) => set({ dialog: id }),
   closeDialog: () => set({ dialog: null }),
 
-  setZoom: (zoom: number) => set({ zoom }),
+  setZoom: (zoom: number) => set({ zoom: Math.max(10, Math.min(400, zoom)) }),
   
   setTheme: (themeId: string) => {
     const theme = THEME_PRESETS.find(t => t.id === themeId) || THEME_PRESETS[0];

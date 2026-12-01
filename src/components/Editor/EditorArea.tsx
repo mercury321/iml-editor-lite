@@ -7,7 +7,7 @@ import { FindReplacePanel } from './FindReplacePanel';
 import { ExternalChangeBar } from './ExternalChangeBar';
 
 const EditorAreaImpl: React.FC = () => {
-  const { mode, activeTabId, autoSave, saveActiveFile } = useAppStore(useShallow((s) => ({ mode: s.mode, activeTabId: s.activeTabId, autoSave: s.autoSave, saveActiveFile: s.saveActiveFile })));
+  const { zoom, mode, activeTabId, autoSave, saveActiveFile } = useAppStore(useShallow((s) => ({ zoom: s.zoom, mode: s.mode, activeTabId: s.activeTabId, autoSave: s.autoSave, saveActiveFile: s.saveActiveFile })));
 
   const handleBlur = (e: React.FocusEvent) => {
     // 开了自动保存：焦点完全离开编辑器区域（比如点了侧边栏）时把已有的文件存盘；未命名文档不会被悄悄建成文件
@@ -17,7 +17,7 @@ const EditorAreaImpl: React.FC = () => {
   };
 
   return (
-    <main className="editor-area editor-area--host" onBlur={handleBlur}>
+    <main className="editor-area editor-area--host" onBlur={handleBlur} style={{ '--text-zoom': zoom / 100 } as React.CSSProperties}>
       <FindReplacePanel />
       <ExternalChangeBar />
       <div className={`editor-content ${mode === 'word' ? 'editor-content--column' : 'editor-content--row'}`}>

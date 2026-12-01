@@ -50,6 +50,7 @@ const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose }) => {
         shortcuts: [
           { label: '切换富文本 / 源码模式', keys: [modKey, 'E'] },
           { label: '显示 / 隐藏侧边栏', keys: [modKey, '\\'] },
+          { label: '放大 / 缩小 / 恢复 100%', keys: [modKey, '+ / − / 0'] },
           { label: '专注模式（Esc 退出）', keys: [modKey, '⇧', '.'] },
           { label: '文档内查找', keys: [modKey, 'F'] },
           { label: '查找并替换', keys: isMac ? [altKey, modKey, 'F'] : [modKey, 'H'] },
